@@ -5,7 +5,7 @@ Sistema de inteligencia analítica sobre medición inteligente (AMI) y facturaci
 ## Tesis de Solución
 El análisis empírico de **249.450 lecturas horarias** y **345 facturas** de 22 hogares demuestra que el reto durante el Fenómeno de El Niño no se resuelve con campañas genéricas de ahorro, sino atacando tres fallas estructurales:
 1. **Estrés en Hora Punta (18:00–21:00 h):** Máxima exigencia a la red cuando cae la generación solar.
-2. **Ineficiencia Física y Choque Tarifario:** El 100% de los hogares pertenece a estratos subsidiados (1–3), pero promedia **441,6 kWh/mes** (más del triple del límite subsidiado de **130 kWh**) y presenta penalizaciones generalizadas por energía reactiva en exceso.
+2. **Ineficiencia Física y Choque Tarifario:** El 100% de los hogares pertenece a estratos subsidiados (1–3), promedia **146,0 kWh/mes**, justo por encima del límite subsidiado de **130 kWh** (la mitad de los hogares lo supera y el 21,2% de la energía facturada se cobra a tarifa plena), y presenta penalizaciones generalizadas por energía reactiva en exceso.
 3. **Vulnerabilidad Financiera:** El **54,5% de los hogares** registra mora activa, agravada por sobrecostos energéticos y baja adopción de canales digitales en segmentos críticos.
 
 ## Arquitectura del Pipeline
