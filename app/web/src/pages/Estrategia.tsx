@@ -1,9 +1,19 @@
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { Bar, BarChart, CartesianGrid, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { api } from "../api/client";
 import { useApi } from "../api/useApi";
 import { Card, CategoryBadge, ErrorBox, Kpi, Loading, RiskBadge } from "../components/ui";
+import type { Category } from "../api/types";
 import { exportCsv, exportXlsx } from "../lib/export";
 import { num, pct } from "../lib/format";
+
+const STATUS_COLOR: Record<Category, string> = {
+  "Crítico": "var(--status-critical)",
+  "Regular": "var(--status-regular)",
+  "Bueno": "var(--status-good)",
+  "Excelente": "var(--status-excellent)",
+};
 
 function cop(v: number): string {
   return `$${Math.round(v).toLocaleString("es-CO")}`;
@@ -12,6 +22,14 @@ function cop(v: number): string {
 export default function Estrategia() {
   const strategy = useApi(api.ninoStrategy, []);
   const households = useApi(api.households, []);
+  const [filters, setFilters] = useState({ search: "", category: "", risk: "" });
+  const rows = useMemo(() => (households.data ?? []).filter((household) => {
+    const matchesSearch = household.id.toLowerCase().includes(filters.search.toLowerCase());
+    const matchesCategory = !filters.category || household.category === filters.category;
+    const matchesRisk = !filters.risk || household.risk_level === filters.risk;
+    return matchesSearch && matchesCategory && matchesRisk;
+  }), [households.data, filters]);
+  const ranking = useMemo(() => [...(households.data ?? [])].sort((a, b) => a.ice - b.ice), [households.data]);
 
   if (strategy.error || households.error) {
     return <ErrorBox message={strategy.error ?? households.error ?? ""} />;
@@ -27,23 +45,23 @@ export default function Estrategia() {
     <>
       <div className="page-head">
         <div>
-          <h1>Estrategia ante El Niño y Escalabilidad (Pilar 5)</h1>
+          <h1>Panel Analítico Consolidado</h1>
           <p>
-            Aporte cuantificado del parque piloto ({k.monitored_households} hogares) a la resiliencia del sistema eléctrico y análisis de incertidumbre estadística.
+            Estrategia de intervención, sensibilidad presupuestal y validación del parque piloto ({k.monitored_households} hogares).
           </p>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <button type="button" className="btn btn-secondary" onClick={() => exportCsv(households.data!)}>
+          <button type="button" className="btn btn-secondary" onClick={() => exportCsv(rows)} disabled={!rows.length}>
             Exportar plan CSV
           </button>
-          <button type="button" className="btn btn-primary" onClick={() => exportXlsx(households.data!)}>
+          <button type="button" className="btn btn-primary" onClick={() => exportXlsx(rows)} disabled={!rows.length}>
             Exportar plan Excel (.xlsx)
           </button>
         </div>
       </div>
 
       {/* KPIs principales del aporte a EPM ante El Niño */}
-      <div className="grid grid-4">
+      <div className="grid grid-4 analytics-kpis">
         <Card>
           <Kpi
             label="Ahorro mensual proyectado"
@@ -78,11 +96,15 @@ export default function Estrategia() {
       <div className="grid grid-2">
         <Card
           title="Sensibilidad presupuestal (Frontera eficiente CAPEX)"
-          sub="Simulación de escenarios de inversión para el despliegue del portafolio."
+          sub="Escenarios de inversión para el despliegue del portafolio."
         >
           {scenarios.length > 0 ? (
-            <div className="table-wrap">
-              <table>
+            <div className="table-wrap analytics-table-wrap">
+              <table className="analytics-table">
+                <colgroup>
+                  <col style={{ width: "24%" }} /><col style={{ width: "18%" }} /><col style={{ width: "18%" }} />
+                  <col style={{ width: "12%" }} /><col style={{ width: "28%" }} />
+                </colgroup>
                 <thead>
                   <tr>
                     <th>Escenario</th>
@@ -114,8 +136,12 @@ export default function Estrategia() {
           title="Validación estadística (Bootstrap no paramétrico, B = 10.000)"
           sub="Intervalos de confianza al 95% sobre los estimadores de la muestra piloto N = 22."
         >
-          <div className="table-wrap">
-            <table>
+          <div className="table-wrap analytics-table-wrap">
+            <table className="analytics-table">
+              <colgroup>
+                <col style={{ width: "36%" }} /><col style={{ width: "18%" }} />
+                <col style={{ width: "26%" }} /><col style={{ width: "20%" }} />
+              </colgroup>
               <thead>
                 <tr>
                   <th>Métrica</th>
@@ -145,11 +171,57 @@ export default function Estrategia() {
         </Card>
       </div>
 
+      <Card title="Ranking ICE de los 22 hogares" sub="Orden ascendente por puntaje; el color indica la categoría ICE.">
+        <div style={{ height: 640 }} aria-label="Gráfico de barras horizontales del ranking ICE de los hogares">
+          <ResponsiveContainer>
+            <BarChart data={ranking} layout="vertical" margin={{ top: 16, right: 44, bottom: 14, left: 10 }} barCategoryGap="18%">
+              <CartesianGrid horizontal={false} stroke="var(--grid)" />
+              <XAxis type="number" dataKey="ice" domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickMargin={10} tick={{ fontSize: 11, fill: "var(--text-muted)" }} />
+              <YAxis type="category" dataKey="id" width={52} interval={0} tickMargin={8} tick={{ fontSize: 11, fill: "var(--text-muted)" }} />
+              <Tooltip formatter={(value) => [`${num(Number(value))} / 100`, "ICE"]} />
+              <Bar dataKey="ice" name="ICE" radius={[0, 4, 4, 0]} maxBarSize={18}>
+                {ranking.map((household) => <Cell key={household.id} fill={STATUS_COLOR[household.category]} />)}
+                <LabelList dataKey="ice" position="right" formatter={(value) => num(Number(value))} fill="var(--text-muted)" fontSize={10} />
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+        <div className="legend">
+          <span><i style={{ background: "var(--status-critical)" }} />Crítico &lt; 40</span>
+          <span><i style={{ background: "var(--status-regular)" }} />Regular 40–55</span>
+          <span><i style={{ background: "var(--status-good)" }} />Bueno 55–70</span>
+          <span><i style={{ background: "var(--status-excellent)" }} />Excelente ≥ 70</span>
+        </div>
+      </Card>
+
       {/* Plan consolidado de acción por hogar */}
       <Card
         title="Plan de acción consolidado por hogar"
-        sub="Ordenado por prioridad de intervención (ICE ascendente). Haz clic en cualquier hogar para abrir su ficha y simular el contacto."
+        sub="Hogares priorizados por ICE ascendente, con enlaces a sus fichas individuales."
       >
+        <div className="toolbar">
+          <label className="field">
+            Buscar hogar
+            <input value={filters.search} onChange={(event) => setFilters((current) => ({ ...current, search: event.target.value }))} placeholder="H05" />
+          </label>
+          <label className="field">
+            Categoría ICE
+            <select value={filters.category} onChange={(event) => setFilters((current) => ({ ...current, category: event.target.value }))}>
+              <option value="">Todas</option>
+              {[...new Set(households.data.map((household) => household.category))].map((category) => <option key={category}>{category}</option>)}
+            </select>
+          </label>
+          <label className="field">
+            Riesgo de mora
+            <select value={filters.risk} onChange={(event) => setFilters((current) => ({ ...current, risk: event.target.value }))}>
+              <option value="">Todos</option>
+              {[...new Set(households.data.map((household) => household.risk_level))].map((risk) => <option key={risk}>{risk}</option>)}
+            </select>
+          </label>
+          <button type="button" className="btn-link" onClick={() => setFilters({ search: "", category: "", risk: "" })}>Limpiar filtros</button>
+          <span className="spacer" />
+          <span className="count">{rows.length} de {households.data.length} hogares</span>
+        </div>
         <div className="table-wrap">
           <table>
             <thead>
@@ -165,7 +237,7 @@ export default function Estrategia() {
               </tr>
             </thead>
             <tbody>
-              {households.data.map((h) => {
+              {rows.map((h) => {
                 const prods = h.assigned_products ?? [];
                 return (
                   <tr key={h.id}>
@@ -184,6 +256,7 @@ export default function Estrategia() {
                   </tr>
                 );
               })}
+              {!rows.length && <tr><td colSpan={8} className="muted">Ningún hogar cumple los filtros.</td></tr>}
             </tbody>
           </table>
         </div>

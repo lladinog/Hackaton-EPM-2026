@@ -46,14 +46,17 @@ h3 { font-size: 1rem; font-weight: 700; }
 button, select, input { font: inherit; }
 
 .topbar { background: var(--epm-green); color: #fff; }
-.topbar-inner { max-width: 1320px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.topbar-inner { max-width: 1320px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: nowrap; overflow-x: auto; }
 .brand { display: flex; flex-direction: column; }
-.brand-title { font-weight: 800; font-size: 1.1rem; }
+.brand-title { font-weight: 800; font-size: 1.1rem; white-space: nowrap; }
 .brand-sub { font-size: 0.8rem; opacity: 0.9; }
-.nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
-.nav a { color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 999px; font-weight: 700; }
+.nav { display: flex; gap: 4px; margin: 0 auto; flex: 0 0 auto; flex-wrap: nowrap; justify-content: center; }
+.nav a { color: #fff; text-decoration: none; padding: 8px 10px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
 .nav a:hover { background: rgba(255, 255, 255, 0.14); }
 .nav a.active { background: #fff; color: var(--epm-green); }
+.nav-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; white-space: nowrap; }
+.nav-actions a { text-decoration: none; }
+.nav-actions .btn { padding: 7px 12px; font-size: 0.82rem; }
 .prototype-band { background: var(--epm-green-deep); color: #fff; font-size: 0.8rem; text-align: center; padding: 4px 12px; }
 
 .page { max-width: 1320px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
@@ -80,6 +83,10 @@ button, select, input { font: inherit; }
 .kpi-label { color: var(--text-muted); font-size: 0.85rem; font-weight: 600; }
 .kpi-value { font-size: 1.9rem; font-weight: 800; color: var(--text); }
 .kpi-note { color: var(--text-soft); font-size: 0.8rem; }
+.analytics-kpis .kpi-value { font-size: clamp(1.25rem, 1.65vw, 1.65rem); line-height: 1.2; overflow-wrap: anywhere; }
+.analytics-table-wrap { overflow-x: auto; overscroll-behavior-x: contain; }
+.analytics-table { min-width: 720px; table-layout: fixed; }
+.analytics-table th:first-child, .analytics-table td:first-child { white-space: normal; }
 
 .badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; border: 1.5px solid currentColor; background: #fff; white-space: nowrap; }
 .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
@@ -102,9 +109,9 @@ button, select, input { font: inherit; }
 
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-th { text-align: left; color: var(--text-muted); font-weight: 800; padding: 10px 8px; border-bottom: 2px solid var(--border); white-space: nowrap; }
+th { text-align: left; color: var(--text-muted); font-weight: 800; padding: 10px 12px; border-bottom: 2px solid var(--border); white-space: nowrap; }
 th button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 0; }
-td { padding: 9px 8px; border-bottom: 1px solid var(--grid); vertical-align: middle; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--grid); vertical-align: middle; }
 tr.clickable { cursor: pointer; }
 tr.clickable:hover td, tr.clickable:focus-within td { background: var(--epm-mint); }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -154,6 +161,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .prose { max-width: 860px; }
 .prose p, .prose li { color: var(--text); }
 .formula { background: var(--background); border-radius: 8px; padding: 10px 14px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; overflow-x: auto; }
+.slide-block { min-height: calc(100vh - 110px); display: flex; flex-direction: column; justify-content: center; padding: 24px 0; border-bottom: 1px solid var(--border); }
 .footer { text-align: center; color: var(--text-soft); font-size: 0.78rem; padding: 16px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 :focus-visible { outline: 3px solid var(--epm-orange); outline-offset: 2px; }
