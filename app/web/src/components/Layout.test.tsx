@@ -8,7 +8,7 @@ import Layout from "./Layout";
 afterEach(cleanup);
 
 describe("Layout section navigation", () => {
-  it("renders section anchors and the two destination actions", () => {
+  it("renders section anchors and the three destination actions", () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
         <Routes>
@@ -20,6 +20,7 @@ describe("Layout section navigation", () => {
     );
 
     expect(screen.getByText("Inteligencia Energética · EPM")).toBeTruthy();
+    expect(screen.getByRole("img", { name: "EPM" }).getAttribute("src")).toBe("/images/logo-epm.png");
     expect(screen.getByRole("link", { name: "Pilar 1" }).getAttribute("href")).toBe("/#pilar-1");
     expect(screen.getByRole("link", { name: "Pilar 2" }).getAttribute("href")).toBe("/#pilar-2");
     expect(screen.getByRole("link", { name: "Pilar 3" }).getAttribute("href")).toBe("/#pilar-3");
@@ -28,5 +29,6 @@ describe("Layout section navigation", () => {
     expect(screen.getByRole("link", { name: "Portafolio EPM" }).getAttribute("href")).toBe("/portafolio");
     expect(screen.getByRole("link", { name: "Panel Analítico" }).getAttribute("href")).toBe("/analitica");
     expect(screen.getByRole("link", { name: "Ficha por Hogar" }).getAttribute("href")).toBe("/hogar");
+    expect(screen.getByText("Prototipo académico desarrollado para la Hackatón Innóvate Grupo EPM 2026.")).toBeTruthy();
   });
 });

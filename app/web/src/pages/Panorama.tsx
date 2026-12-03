@@ -92,20 +92,21 @@ export default function Panorama() {
       <section className="slide-block">
         <div className="prose">
           <span className="badge good">Plataforma para hogares AMI · Medellín y Antioquia</span>
-          <h1 style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", marginTop: 16 }}>
+          <h1 style={{ fontSize: "clamp(1.75rem, 2.8vw, 2.4rem)", marginTop: 16 }}>
             Plataforma de Analítica Prescriptiva y Gestión de Demanda Residencial
           </h1>
           <p>
-            Pipeline reproducible de 5 pilares sobre 249.450 lecturas AMI horarias, 318 facturas y 22 hogares piloto para focalizar eficiencia energética y prevención de mora.
+            Pipeline reproducible de 5 pilares sobre 249.450 lecturas AMI horarias, 318 facturas registradas (300 con desenlace conocido al corte del 14/09/2026) y 22 hogares anonimizados para focalizar eficiencia energética y prevención de mora.
           </p>
+          <p className="small muted">Corte de datos: 14/09/2026 · Muestra piloto: 22 hogares anonimizados</p>
           <div className="info">
             NILM + Riesgo de Mora + ICE + Búsqueda Tabú + Resiliencia El Niño: diagnóstico, priorización y asignación operativa sobre evidencia horaria y financiera.
           </div>
-          <div className="grid grid-4">
+          <div className="grid kpi-grid">
             <Kpi label="Lecturas AMI" value="249.450" note="Mediciones horarias" />
-            <Kpi label="ICE medio" value="46,3 / 100" note="22 hogares piloto" />
-            <Kpi label="Energía recuperable" value="520,5 kWh/mes" note="Punta y carga base" />
-            <Kpi label="Beneficio esperado" value="$1,28M COP/mes" note="Plan multicanal base" />
+            <Kpi label="ICE medio" value="46,3 / 100" note="22 hogares anonimizados" />
+            <Kpi label="Ahorro + desplazamiento punta" value="520,5 kWh/mes" note="Total: 465,8 kWh ahorro neto + 54,7 kWh alivio pico" />
+            <Kpi label="Beneficio esperado" value="$1.284.131 COP/mes" note="Plan multicanal base" />
           </div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 16 }}>
             <a className="btn btn-primary" href="/#pilar-1" onClick={(event) => { event.preventDefault(); goToPillar("pilar-1"); }}>Ver pilares técnicos</a>
@@ -119,7 +120,7 @@ export default function Panorama() {
         <div className="page-head">
           <div>
             <h1>Pilar 1 · HDBSCAN + GMM + Programación Cuadrática SLSQP</h1>
-            <p>HDBSCAN aísla firmas atípicas; GMM selecciona arquetipos por BIC. SLSQP estima la desagregación de usos finales con restricciones físicas.</p>
+            <p>HDBSCAN aísla firmas atípicas; GMM selecciona arquetipos por BIC. SLSQP (programación cuadrática restringida) estima la desagregación de usos finales.</p>
           </div>
         </div>
         <div className="grid grid-3">
@@ -170,7 +171,7 @@ export default function Panorama() {
               ))}
             </div>
           </Card>
-          <Card title="Composición desagregada por arquetipo · SLSQP" sub="Participación estimada de carga base, punta térmica e iluminación/otros.">
+          <Card title="Composición desagregada por arquetipo · SLSQP" sub="Programación cuadrática restringida: participación estimada de carga base, punta térmica e iluminación/otros.">
             <div style={{ height: 300 }}>
               <ResponsiveContainer>
                 <BarChart data={nilmChartData} margin={{ top: 16, right: 24, bottom: 54, left: 12 }}>
@@ -204,7 +205,7 @@ export default function Panorama() {
           <Kpi label="Facturas con desenlace" value="300" note="Muestra supervisada" />
           <Kpi label="Tasa base" value="52,3 %" note="Clases balanceadas" />
           <Kpi label="Modelo" value="Logística L2" note="C = 100 · sin fuga temporal" />
-          <Kpi label="Scorecard" value="Base 50" note="PDO = 10" />
+          <Kpi label="Scorecard" value="Base 50" note="PDO = 10: cada 10 puntos duplican la probabilidad de pago a tiempo" />
         </div>
         <div className="grid grid-2">
           <Card title="Validación del modelo de mora" sub="Regresión logística: historia de pago + intereses de mora, evaluada en el conjunto temporal de prueba.">
@@ -222,7 +223,7 @@ export default function Panorama() {
             </div>
             <div className="info" style={{ marginTop: 12 }}>La prueba sin H15 cambia el AUC de 0,733 a 0,734: el resultado no depende de ese hogar atípico.</div>
           </Card>
-          <Card title="Distribución del riesgo por hogar" sub="Clasificación de los 22 hogares según el riesgo estimado de mora.">
+          <Card title="Distribución del riesgo por hogar" sub="Clasificación de 22 hogares anonimizados según el riesgo estimado de mora.">
             <div style={{ height: 260 }}>
               <ResponsiveContainer>
                 <BarChart data={RISK_COUNTS} layout="vertical" margin={{ top: 16, right: 36, bottom: 14, left: 12 }}>
@@ -255,7 +256,7 @@ export default function Panorama() {
           </div>
         </div>
         <div className="grid grid-2">
-          <Card title="Distribución del ICE" sub="Media: 46,3 puntos · 22 hogares piloto.">
+          <Card title="Distribución del ICE" sub="Media: 46,3 puntos · 22 hogares anonimizados.">
             <div style={{ height: 280 }}>
               <ResponsiveContainer>
                 <BarChart data={histogram} margin={{ top: 18, right: 26, bottom: 22, left: 12 }}>
@@ -281,10 +282,10 @@ export default function Panorama() {
           </Card>
         </div>
         <div className="grid grid-2">
-          <Card title="Selección de pesos · validación LOO" sub="Spearman A vs. B junto a los pesos físicos, tarifarios y financieros.">
+          <Card title="Selección de pesos · validación dejando un hogar fuera (LOO)" sub="Spearman A vs. B junto a los pesos físicos, tarifarios y financieros.">
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Método</th><th className="num">Físico</th><th className="num">Tarifario</th><th className="num">Financiero</th><th className="num">Spearman</th><th>Resultado LOO</th></tr></thead>
+                <thead><tr><th>Método</th><th className="num">Físico</th><th className="num">Tarifario</th><th className="num">Financiero</th><th className="num">Spearman</th><th>Resultado al dejar un hogar fuera (LOO)</th></tr></thead>
                 <tbody>
                   {WEIGHT_ROWS.map((row) => (
                     <tr key={row.method}>
@@ -296,7 +297,7 @@ export default function Panorama() {
               </table>
             </div>
             <div className="notice" style={{ marginTop: 12 }}>
-              PSO eleva Spearman a 0,853, pero reduce el peso financiero a 0,20 y falla estabilidad LOO: desviación máxima 0,075 &gt; 0,05. Se adoptan pesos iguales (1/3 por dimensión).
+              PSO eleva Spearman a 0,853, pero reduce el peso financiero a 0,203 y falla estabilidad al dejar un hogar fuera (LOO): desviación máxima 0,075 &gt; 0,05. Se adoptan pesos iguales (1/3 por dimensión).
             </div>
           </Card>
           <Card title="Sensibilidad del ICE · cuatro escenarios" sub="Spearman ≥ 0,964 frente al ICE oficial; máximo 4 puestos de cambio.">
@@ -322,7 +323,7 @@ export default function Panorama() {
           </div>
         </div>
         <div className="formula">
-          176 combinaciones teóricas → 103 viables · 8 soluciones EPM + CREDISOMOS_NEVERA + ALERTA_130_EMA
+          176 combinaciones teóricas → 103 viables · 8 soluciones EPM + CREDISOMOS_NEVERA (Financiación Credisomos Nevera) + ALERTA_130_EMA (Alerta Preventiva 130 kWh)
         </div>
         <div className="grid grid-3">
           <Card><Kpi label="Asignaciones comerciales" value="29" note="Distribuidas en 18 hogares" /></Card>
@@ -366,11 +367,11 @@ export default function Panorama() {
           </div>
         </div>
         <div className="grid grid-3">
-          <Card><Kpi label="Energía recuperada en punta y carga base" value="520,5 kWh/mes" note="Aporte energético mensual del plan" /></Card>
-          <Card><Kpi label="Beneficio esperado" value={`${cop(kpis.total_benefit_cop_month)}/mes`} note="Plan base consolidado" /></Card>
-          <Card><Kpi label="Bootstrap no paramétrico" value="B = 10.000" note="Intervalos de confianza al 95 % · N = 22" /></Card>
+          <Card><Kpi label="Ahorro + desplazamiento punta" value="520,5 kWh/mes" note="Total: 465,8 kWh ahorro neto + 54,7 kWh alivio pico" /></Card>
+          <Card><Kpi label="Beneficio esperado" value={`${cop(kpis.total_benefit_cop_month)} COP/mes`} note="Plan base consolidado" /></Card>
+          <Card><Kpi label="Bootstrap no paramétrico" value="B = 10.000" note="Intervalos de confianza al 95 % · 22 hogares anonimizados" /></Card>
         </div>
-        <Card title="Indicadores de incertidumbre muestral" sub="Remuestreo no paramétrico de hogares; intervalos de confianza al 95 %.">
+        <Card title="Indicadores de incertidumbre muestral" sub="Remuestreo no paramétrico de 22 hogares anonimizados; intervalos de confianza al 95 %.">
           <div className="table-wrap">
             <table>
               <thead><tr><th>Métrica</th><th className="num">Media</th><th className="num">IC 95 %</th><th className="num">Margen relativo</th></tr></thead>
@@ -383,7 +384,7 @@ export default function Panorama() {
           </div>
         </Card>
         <div className="notice">
-          Con N = 22, estos resultados no generalizan estadísticamente todo el universo EPM. La arquitectura (SLAP + Visitor + Parquet) y la Búsqueda Tabú vectorizada sí están preparadas para escalar a millones de medidores AMI.
+          Con una muestra de 22 hogares anonimizados, estos resultados no generalizan estadísticamente todo el universo EPM. La arquitectura (SLAP + Visitor + Parquet) y la Búsqueda Tabú vectorizada sí están preparadas para escalar a millones de medidores AMI.
         </div>
         <div><Link className="btn btn-primary" to="/analitica">Consultar Panel Analítico</Link></div>
       </section>

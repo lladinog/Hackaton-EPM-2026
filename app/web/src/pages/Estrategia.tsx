@@ -47,7 +47,7 @@ export default function Estrategia() {
         <div>
           <h1>Panel Analítico Consolidado</h1>
           <p>
-            Estrategia de intervención, sensibilidad presupuestal y validación del parque piloto ({k.monitored_households} hogares).
+            Estrategia de intervención, sensibilidad presupuestal y validación del parque de {k.monitored_households} hogares anonimizados.
           </p>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -61,26 +61,26 @@ export default function Estrategia() {
       </div>
 
       {/* KPIs principales del aporte a EPM ante El Niño */}
-      <div className="grid grid-4 analytics-kpis">
+      <div className="grid kpi-grid analytics-kpis">
         <Card>
           <Kpi
-            label="Ahorro mensual proyectado"
-            value={`${num(k.kwh_saved_month)} kWh`}
-            note={`${num(k.kwh_saved_pct)}% del consumo base (${num(k.base_consumption_kwh_month)} kWh/mes)`}
+            label="Ahorro + desplazamiento punta"
+            value="520,5 kWh/mes"
+            note={`Total: ${num(k.kwh_saved_month)} kWh ahorro neto + 54,7 kWh alivio pico · ${num(k.kwh_saved_pct)} % del consumo base (${num(k.base_consumption_kwh_month)} kWh/mes)`}
           />
         </Card>
         <Card>
           <Kpi
-            label="Desplazamiento en hora punta"
-            value={`${num(k.peak_kwh_saved_month)} kWh/mes`}
-            note="Alivio directo entre 18:00 y 21:00 h (menor despacho térmico)"
+            label="Alivio pico incluido en el total"
+            value="54,7 kWh/mes"
+            note="Desplazamiento de energía entre 18:00 y 21:00 h"
           />
         </Card>
         <Card>
           <Kpi
             label="Beneficio económico esperado"
-            value={`${cop(k.total_benefit_cop_month)}/mes`}
-            note={`${cop(k.total_benefit_cop_year)}/año · Payback ${num(k.payback_months)} meses`}
+            value={`${cop(k.total_benefit_cop_month)} COP/mes`}
+            note={`${cop(k.total_benefit_cop_year)} COP/año · Payback ${num(k.payback_months)} meses`}
           />
         </Card>
         <Card>
@@ -171,7 +171,7 @@ export default function Estrategia() {
         </Card>
       </div>
 
-      <Card title="Ranking ICE de los 22 hogares" sub="Orden ascendente por puntaje; el color indica la categoría ICE.">
+      <Card title="Ranking ICE de 22 hogares anonimizados" sub="Orden ascendente por puntaje; el color indica la categoría ICE.">
         <div style={{ height: 640 }} aria-label="Gráfico de barras horizontales del ranking ICE de los hogares">
           <ResponsiveContainer>
             <BarChart data={ranking} layout="vertical" margin={{ top: 16, right: 44, bottom: 14, left: 10 }} barCategoryGap="18%">

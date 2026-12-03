@@ -14,6 +14,7 @@ export default function Layout() {
       <header className="topbar">
         <div className="topbar-inner">
           <div className="brand">
+            <img className="brand-logo" src="/images/logo-epm.png" alt="EPM" />
             <span className="brand-title">Inteligencia Energética · EPM</span>
           </div>
           <nav className="nav" aria-label="Secciones">
@@ -22,13 +23,13 @@ export default function Layout() {
             ))}
           </nav>
           <div className="nav-actions">
-            <Link className="btn btn-secondary" to="/portafolio">Portafolio EPM</Link>
-            <Link className="btn btn-primary" to="/analitica">Panel Analítico</Link>
-            <Link className="btn btn-secondary" to="/hogar">Ficha por Hogar</Link>
+            <Link className="btn btn-secondary nav-btn-emerald" to="/portafolio">Portafolio EPM</Link>
+            <Link className="btn btn-primary nav-btn-blue" to="/analitica">Panel Analítico</Link>
+            <Link className="btn btn-secondary nav-btn-emerald" to="/hogar">Ficha por Hogar</Link>
           </div>
         </div>
       </header>
-      <div className="prototype-band">Prototipo – Hackatón Innóvate Grupo EPM 2026 · Datos anonimizados de 22 hogares · No es un sistema oficial de EPM</div>
+      <div className="prototype-band">Prototipo – Hackatón Innóvate Grupo EPM 2026 · Datos de 22 hogares anonimizados · No es un sistema oficial de EPM</div>
       <main className="page">
         <Outlet />
       </main>
