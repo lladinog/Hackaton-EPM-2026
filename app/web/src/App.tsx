@@ -5,6 +5,7 @@ import Ficha from "./pages/Ficha";
 import Metodologia from "./pages/Metodologia";
 import Panorama from "./pages/Panorama";
 import Perfiles from "./pages/Perfiles";
+import Estrategia from "./pages/Estrategia";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="comparar" element={<Comparar />} />
         <Route path="metodologia" element={<Metodologia />} />
         <Route path="*" element={<Panorama />} />
+        <Route path="estrategia" element={<Estrategia />} />
       </Route>
     </Routes>
   );

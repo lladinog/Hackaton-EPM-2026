@@ -16,6 +16,12 @@ export interface HouseholdRow {
   archetype: string;
   avg_monthly_kwh: number;
   observed_mora_rate: number;
+  assigned_products?: string[];
+  primary_channel?: string;
+  expected_benefit_cop?: number;
+  kwh_saved_month?: number;
+  peak_kwh_saved_month?: number;
+  capex_cop?: number;
 }
 
 export interface Cuts {
@@ -82,6 +88,7 @@ export interface HouseholdDetail {
     nilm: { key: string; label: string; kwh: number; share: number }[];
     traits: { key: string; label: string; value: number; median: number }[];
   };
+  portfolio?: HouseholdPortfolio;
 }
 
 export interface HourlyProfile {
@@ -159,4 +166,70 @@ export interface Methodology {
   payment_model: { features: string[]; coefficients: number[]; c_value: number; bills_used: number };
   simulation_limits: { max_cut: number; max_on_time_bills: number };
   metadata: { generated_at: string; cutoff_date: string; households: number };
+}
+export interface ChannelRank {
+  channel: string;
+  probability: number;
+}
+
+export interface PortfolioRecommendation {
+  product_code: string;
+  expected_benefit_cop: number;
+  adoption_probability: number;
+  recommended_channel: string;
+  channel_ranking: ChannelRank[];
+  rationale: string;
+  call_script: string;
+}
+
+export interface HouseholdPortfolio {
+  has_offer: boolean;
+  assigned_products: string[];
+  primary_channel: string;
+  status_note: string;
+  total_expected_benefit_cop: number;
+  capex_cop: number;
+  kwh_saved_month: number;
+  peak_kwh_saved_month: number;
+  reactive_relief_cop: number;
+  recommendations: PortfolioRecommendation[];
+}
+
+export interface NinoStrategyResponse {
+  kpis: {
+    monitored_households: number;
+    intervened_households: number;
+    unintervened_households: number;
+    base_consumption_kwh_month: number;
+    kwh_saved_month: number;
+    kwh_saved_pct: number;
+    peak_kwh_saved_month: number;
+    reactive_relief_cop_month: number;
+    total_benefit_cop_month: number;
+    total_benefit_cop_year: number;
+    total_capex_cop: number;
+    payback_months: number;
+  };
+  sensitivity_scenarios: {
+    scenario: string;
+    budget_cap_cop: number;
+    capex_used_cop: number;
+    households_intervened: number;
+    expected_monthly_benefit_cop: number;
+  }[];
+  bootstrap_uncertainty: {
+    metric: string;
+    mean: number;
+    se: number;
+    ci_low: number;
+    ci_high: number;
+    rel_margin_pct: number;
+  }[];
+  scalability_context?: {
+    sample_size: number;
+    epm_antioquia_users: number;
+    grupo_epm_total_users: number;
+    theoretical_proportion_margin_pct: number;
+    poc_statement: string;
+  };
 }

@@ -86,3 +86,7 @@ def archetypes() -> dict:
 @app.get("/api/methodology")
 def methodology() -> dict:
     return service().methodology()
+
+@app.get("/api/strategy/nino")
+def nino_strategy() -> dict:
+    return service().nino_strategy()

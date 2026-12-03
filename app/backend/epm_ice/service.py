@@ -93,6 +93,12 @@ class IceService:
                     "archetype": h["profile"]["archetype"],
                     "avg_monthly_kwh": h["profile"]["avg_monthly_kwh"],
                     "observed_mora_rate": h["payment"]["observed_mora_rate"],
+                    "assigned_products": h.get("portfolio", {}).get("assigned_products", []),
+                    "primary_channel": h.get("portfolio", {}).get("primary_channel", "SIN_INTERVENCION"),
+                    "expected_benefit_cop": h.get("portfolio", {}).get("total_expected_benefit_cop", 0.0),
+                    "kwh_saved_month": h.get("portfolio", {}).get("kwh_saved_month", 0.0),
+                    "peak_kwh_saved_month": h.get("portfolio", {}).get("peak_kwh_saved_month", 0.0),
+                    "capex_cop": h.get("portfolio", {}).get("capex_cop", 0.0),
                 }
             )
         return sorted(rows, key=lambda r: r["ice"])
@@ -184,6 +190,21 @@ class IceService:
                     for k in TRAIT_LABELS
                 ],
             },
+            "portfolio": h.get(
+                "portfolio",
+                {
+                    "has_offer": False,
+                    "assigned_products": [],
+                    "primary_channel": "SIN_INTERVENCION",
+                    "status_note": "Sin información de portafolio disponible.",
+                    "total_expected_benefit_cop": 0.0,
+                    "capex_cop": 0.0,
+                    "kwh_saved_month": 0.0,
+                    "peak_kwh_saved_month": 0.0,
+                    "reactive_relief_cop": 0.0,
+                    "recommendations": [],
+                },
+            ),
         }
 
     def hourly_profile(self, service_id: str) -> dict:
@@ -337,3 +358,6 @@ class IceService:
             "simulation_limits": {"max_cut": self.limits.max_cut, "max_on_time_bills": self.limits.max_on_time_bills},
             "metadata": self.repo.payload["metadata"],
         }
+    
+    def nino_strategy(self) -> dict:
+            return self.repo.payload.get("nino_strategy", {})

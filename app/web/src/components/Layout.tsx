@@ -6,6 +6,7 @@ const LINKS = [
   { to: "/hogar", label: "Ficha del hogar" },
   { to: "/comparar", label: "Comparar" },
   { to: "/metodologia", label: "Metodología" },
+  { to: "/estrategia", label: "El Niño y Portafolio" },
 ];
 
 export default function Layout() {

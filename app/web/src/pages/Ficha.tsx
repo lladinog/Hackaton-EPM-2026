@@ -5,6 +5,7 @@ import type { ComponentItem, HouseholdDetail, SimulationResult } from "../api/ty
 import { useApi } from "../api/useApi";
 import BillsTimeline from "../components/BillsTimeline";
 import HourlyChart from "../components/HourlyChart";
+import PortfolioContactCard from "../components/PortfolioContactCard";
 import Simulator from "../components/Simulator";
 import { Card, CategoryBadge, ErrorBox, Loading, RiskBadge, ScoreBar } from "../components/ui";
 import { num, pct } from "../lib/format";
@@ -98,6 +99,8 @@ export default function Ficha() {
               <PaymentCard d={d} weakest={d.weakest_subindex === "Financiero"} />
             </div>
           </Card>
+
+          <PortfolioContactCard householdId={d.id} portfolio={d.portfolio} />
 
           <Card title="Curva horaria de consumo" sub="Consumo promedio por hora del día frente a la mediana del parque. Las franjas marcan la madrugada (carga base) y la hora punta.">
             {profile.data ? (

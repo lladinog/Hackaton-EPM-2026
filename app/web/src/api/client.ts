@@ -1,5 +1,5 @@
 import type {
-  ArchetypesResponse, Bill, HouseholdDetail, HouseholdRow, HourlyProfile, Methodology, ParkSummary, Scenario, SimulationResult,
+  ArchetypesResponse, Bill, HouseholdDetail, HouseholdRow, HourlyProfile, Methodology, ParkSummary, Scenario, SimulationResult,NinoStrategyResponse,
 } from "./types";
 
 const BASE = import.meta.env.VITE_API_BASE ?? "";
@@ -27,4 +27,5 @@ export const api = {
     }),
   archetypes: () => request<ArchetypesResponse>("/api/archetypes"),
   methodology: () => request<Methodology>("/api/methodology"),
+  ninoStrategy: () => request<NinoStrategyResponse>("/api/strategy/nino"),
 };

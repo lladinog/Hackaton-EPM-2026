@@ -20,6 +20,10 @@ export const EXPORT_COLUMNS: ExportColumn[] = [
   { header: "Impulsor del riesgo", value: (r) => r.main_driver },
   { header: "Arquetipo de consumo", value: (r) => r.archetype },
   { header: "Consumo promedio (kWh/mes)", value: (r) => round(r.avg_monthly_kwh), format: "0.0" },
+  { header: "Productos recomendados", value: (r) => (r.assigned_products?.length ? r.assigned_products.join(" + ") : "SIN_INTERVENCION") },
+{ header: "Canal óptimo de contacto", value: (r) => r.primary_channel ?? "SIN_INTERVENCION" },
+{ header: "Ahorro estimado (kWh/mes)", value: (r) => round(r.kwh_saved_month ?? 0), format: "0.0" },
+{ header: "Beneficio esperado (COP/mes)", value: (r) => Math.round(r.expected_benefit_cop ?? 0), format: "#,##0" },
 ];
 
 function round(value: number, digits = 1): number {
