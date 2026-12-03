@@ -3,6 +3,7 @@
 [![Demo en vivo — Pulso EPM](https://img.shields.io/badge/Demo_en_vivo-Pulso_EPM_(Vercel)-1b6b43?style=for-the-badge&logo=vercel)](https://hackaton-epm-2026-app.vercel.app)
 
 > **Explora la plataforma interactiva en vivo:** [https://hackaton-epm-2026-app.vercel.app/](https://hackaton-epm-2026-app.vercel.app)
+
 > **Mira el video del Pitch:**[https://youtu.be/5qXnuJYJtYQ?si=QdIu85SLjRHPMGwm](https://youtu.be/5qXnuJYJtYQ?si=QdIu85SLjRHPMGwm)
 
 [![Vista previa de Pulso EPM](docs/preview-pulso-epm.png)](https://hackaton-epm-2026-app.vercel.app/)
